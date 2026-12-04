@@ -1,0 +1,46 @@
+title: Cerebral angiogram
+note: |
+  SYNTHETIC NOTE FOR DEMONSTRATION. NOT A REAL PATIENT.
+
+  PROCEDURE: Diagnostic cerebral angiography.
+
+  INDICATION: 58-year-old with a 4 mm left vertebral artery aneurysm on CT angiography, referred for catheter angiography to characterize the aneurysm and its relationship to the posterior inferior cerebellar artery.
+
+  ANESTHESIA: Monitored anesthesia care provided by the anesthesia team.
+
+  DESCRIPTION OF PROCEDURE: After informed consent, the patient was placed supine and both groins were prepped and draped in sterile fashion. Ultrasound showed patent common femoral arteries bilaterally. Under ultrasound guidance, the right common femoral artery was accessed with a micropuncture needle and a 5 French sheath was placed.
+
+  A 5 French diagnostic catheter was advanced over a wire into the aortic arch, and an arch injection was performed. The right carotid circulation was then catheterized and imaged in AP and lateral projections, including the intracranial circulation. The left common carotid artery was selected; cervical and intracranial views were obtained. The left vertebral artery was selected and imaged in AP, lateral and oblique projections. The left posterior inferior cerebellar artery was then selectively catheterized and imaged to define its origin relative to the aneurysm.
+
+  A right femoral angiogram was obtained through the sheath. Hemostasis was achieved with manual compression. The patient tolerated the procedure well, without complications.
+
+  FINDINGS: A 4 x 3 mm saccular aneurysm arises from the left vertebral artery at the origin of the left posterior inferior cerebellar artery, projecting medially. The anterior circulation is normal bilaterally. No vasospasm.
+
+  PLAN: Neurovascular conference to discuss endovascular versus surgical treatment.
+actions:
+- {thought: Start from the root of the guideline graph., tool: open_node, node: root}
+- {thought: The note is a diagnostic cerebral angiogram with ultrasound-guided access., tool: open_node, node: imaging_guidance}
+- {thought: Ultrasound guided the femoral puncture., tool: start_procedure, concept: imaging_guidance, status: performed, quote: 'Under ultrasound guidance, the right common femoral artery was accessed'}
+- {thought: '', tool: submit_fact, pid: p1, facet: guidance_modality, value: ultrasound, quote: Under ultrasound guidance}
+- {thought: '', tool: submit_fact, pid: p1, facet: guidance_purpose, value: vascular_access, quote: the right common femoral artery was accessed}
+- {thought: 'Is a saved image mentioned?', tool: search_note, query: image saved}
+- {thought: No saved image is documented., tool: submit_fact, pid: p1, facet: us_permanent_image_recorded, value: not_documented, quote: ''}
+- {thought: Now the angiography., tool: open_node, node: neurovascular_diagnostic}
+- {thought: An arch injection was done first., tool: start_procedure, concept: aortic_arch_angiography, status: performed, quote: an arch injection was performed}
+- {thought: Right carotid run with intracranial views., tool: start_procedure, concept: carotid_angiography, status: performed, quote: The right carotid circulation was then catheterized and imaged in AP and lateral projections}
+- {thought: Head views were taken on the right., tool: submit_fact, pid: p3, facet: carotid_imaging, value: intracranial, quote: including the intracranial circulation}
+- {thought: The note does not say whether the catheter reached the internal carotid., tool: submit_fact, pid: p3, facet: carotid_vessel_selected, value: not_documented, quote: ''}
+- {thought: Left common carotid., tool: start_procedure, concept: carotid_angiography, status: performed, quote: The left common carotid artery was selected; cervical and intracranial views were obtained.}
+- {thought: '', tool: submit_fact, pid: p4, facet: carotid_vessel_selected, value: common_carotid_or_innominate, quote: The left common carotid artery was selected}
+- {thought: '', tool: submit_fact, pid: p4, facet: carotid_imaging, value: intracranial, quote: cervical and intracranial views were obtained}
+- {thought: Left vertebral., tool: start_procedure, concept: vertebral_angiography, status: performed, quote: 'The left vertebral artery was selected and imaged in AP, lateral and oblique projections.'}
+- {thought: '', tool: submit_fact, pid: p5, facet: vertebral_vessel_selected, value: vertebral, quote: The left vertebral artery was selected}
+- {thought: Selective PICA run., tool: start_procedure, concept: intracranial_branch_angiography, status: performed, quote: The left posterior inferior cerebellar artery was then selectively catheterized and imaged}
+- {thought: A femoral run through the sheath., tool: start_procedure, concept: extremity_angiography, status: performed, quote: A right femoral angiogram was obtained through the sheath.}
+- {thought: '', tool: submit_fact, pid: p7, facet: extremity_angiography_sides, value: unilateral, quote: A right femoral angiogram}
+- {thought: Its purpose is not stated., tool: submit_fact, pid: p7, facet: extremity_angiography_purpose, value: not_documented, quote: ''}
+- {thought: The catheter advance is part of the arch study., tool: link, pid: p2, quote: A 5 French diagnostic catheter was advanced over a wire into the aortic arch}
+- {thought: Sheath placement is part of the access., tool: link, pid: p1, quote: a 5 French sheath was placed}
+- thought: Positioning, anesthesia and closure are outside this guideline graph.
+  tool: finish
+  outside_guideline: [the patient was placed supine and both groins were prepped, Monitored anesthesia care provided by the anesthesia team., Hemostasis was achieved with manual compression.]

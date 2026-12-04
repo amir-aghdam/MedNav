@@ -1,0 +1,67 @@
+.go {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
+    var(--bg-1);
+}
+.go-canvas { flex: 1; width: 100%; height: 100%; min-height: 420px; cursor: grab; touch-action: none; user-select: none; }
+.go-canvas:active { cursor: grabbing; }
+
+.go-rings circle { fill: none; stroke: var(--rule-2); stroke-dasharray: 2 4; }
+.go-edge { stroke: var(--rule-2); stroke-linecap: round; transition: stroke 300ms ease; }
+.go-edge.is-walked { stroke: var(--accent); }
+.go-edge.is-path { stroke: var(--ink); }
+
+.go-dot { fill: var(--bg-1); stroke: var(--muted); transition: fill 300ms ease, stroke 300ms ease; }
+.go-node.is-root .go-dot { fill: var(--ink); stroke: var(--ink); }
+.go-node.is-domain .go-dot { fill: var(--bg-2); stroke: var(--ink-2); }
+.go-node.is-code .go-dot { fill: var(--muted); stroke: none; opacity: 0.45; }
+.go-node.is-visited .go-dot { stroke: var(--accent); fill: var(--accent-soft); opacity: 1; }
+.go-node.is-recorded .go-dot { fill: var(--accent); stroke: var(--accent); }
+.go-node.is-reported .go-dot { fill: var(--hue); stroke: var(--hue); opacity: 1; }
+.go-node.is-removed .go-dot { fill: var(--bg-1); stroke: var(--danger); opacity: 1; }
+.go-node.is-selected .go-dot, .go-node.is-path .go-dot { stroke: var(--ink); }
+.go-strike { stroke: var(--danger); }
+.go-node.is-code { cursor: pointer; }
+
+.go-pulse { fill: none; stroke: var(--accent); transform-box: fill-box; transform-origin: center; animation: go-pulse 1.1s ease-out infinite; }
+@keyframes go-pulse { from { opacity: 0.9; transform: scale(0.4); } to { opacity: 0; transform: scale(1.2); } }
+
+.go-label { fill: var(--muted); paint-order: stroke; stroke: var(--bg-1); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.go-label.is-domain, .go-label.is-root { fill: var(--ink); font-weight: 600; }
+.go-node.is-visited .go-label { fill: var(--ink); }
+.go-node.is-recorded .go-label { fill: var(--accent); font-weight: 600; }
+.go-node.is-reported .go-label { fill: var(--hue); font-weight: 600; }
+
+.go-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+}
+.go-controls button {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--rule-2);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-1) 90%, transparent);
+  backdrop-filter: blur(6px);
+  font-size: var(--fs-13);
+  color: var(--ink);
+}
+.go-controls button:hover { border-color: var(--accent); }
+.go-follow.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.go-scale {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-size: var(--fs-12);
+  color: var(--muted);
+}

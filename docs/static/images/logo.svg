@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="320" viewBox="0 0 970 320" role="img" aria-labelledby="title description">
+  <title id="title">MedNav — intelligent medical coding</title>
+  <desc id="description">A faceted teal medical cross with connected reasoning nodes, an open compass orbit and a gold navigation needle. MedNav appears in navy and teal lettering.</desc>
+  <defs>
+    <linearGradient id="logo-body" x1="52" y1="36" x2="184" y2="212" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39D9D0"/><stop offset=".43" stop-color="#059AAE"/><stop offset="1" stop-color="#2759B5"/>
+    </linearGradient>
+    <linearGradient id="logo-depth" x1="36" y1="136" x2="190" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#087C96"/><stop offset="1" stop-color="#183C83"/>
+    </linearGradient>
+    <linearGradient id="logo-orbit" x1="26" y1="68" x2="213" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#52D4CE"/><stop offset=".5" stop-color="#168CA8"/><stop offset="1" stop-color="#3157A6"/>
+    </linearGradient>
+    <linearGradient id="logo-needle" x1="140" y1="120" x2="222" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB64E"/><stop offset="1" stop-color="#FFE397"/>
+    </linearGradient>
+    <clipPath id="logo-face"><path d="M108 28H148Q160 28 160 40V88H208Q220 88 220 100V140Q220 152 208 152H160V200Q160 212 148 212H108Q96 212 96 200V152H48Q36 152 36 140V100Q36 88 48 88H96V40Q96 28 108 28Z"/></clipPath>
+  </defs>
+  <g transform="translate(36 32)"><!-- The open orbit suggests navigation; its terminals echo a neural graph. -->
+  <path d="M66 45C30 63 13 102 20 141C28 187 69 228 118 235C164 242 208 222 231 185" fill="none" stroke="url(#logo-orbit)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="66" cy="45" r="6" fill="#35BDBD"/>
+  <circle cx="231" cy="185" r="6" fill="#3157A6"/>
+  <circle cx="42" cy="190" r="8" fill="#138FA7" stroke="#FFFFFF" stroke-width="3"/>
+  <!-- Offset lower face and broad facets give the medical cross dimension. -->
+  <path d="M108 28H148Q160 28 160 40V88H208Q220 88 220 100V140Q220 152 208 152H160V200Q160 212 148 212H108Q96 212 96 200V152H48Q36 152 36 140V100Q36 88 48 88H96V40Q96 28 108 28Z" transform="translate(0 7)" fill="url(#logo-depth)"/>
+  <path d="M108 28H148Q160 28 160 40V88H208Q220 88 220 100V140Q220 152 208 152H160V200Q160 212 148 212H108Q96 212 96 200V152H48Q36 152 36 140V100Q36 88 48 88H96V40Q96 28 108 28Z" fill="url(#logo-body)"/>
+  <g clip-path="url(#logo-face)">
+    <path d="M36 88H96V28H128V120Z" fill="#7AE8DA" opacity=".37"/>
+    <path d="M128 120L160 88H220V152Z" fill="#086C9C" opacity=".4"/>
+    <path d="M128 120L160 152V212H96Z" fill="#254AAB" opacity=".33"/>
+    <path d="M36 88L128 120L96 152H36Z" fill="#0AAFB2" opacity=".35"/>
+    <path d="M108 29H148Q159 29 159 40V88" fill="none" stroke="#CBFFF0" stroke-opacity=".7" stroke-width="2"/>
+  </g>
+  <!-- Connected decision nodes lead into the central compass pivot. -->
+  <path d="M62 120H95L128 152V171M95 120L128 87" fill="none" stroke="#DFFFF7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#F1FFFA">
+    <circle cx="62" cy="120" r="6.5"/>
+    <circle cx="128" cy="87" r="6"/>
+    <circle cx="128" cy="171" r="6.5"/>
+    <circle cx="95" cy="120" r="7"/>
+  </g>
+  <path d="M128 36V120L213 141M128 120L103 205" fill="none" stroke="#E5FFFF" stroke-opacity=".22" stroke-width="1.2"/>
+    <path d="M128 174V188" stroke="#BAF7F1" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="128" cy="190" r="4" fill="#BAF7F1"/>
+  <!-- A split gold compass needle points toward the next decision. -->
+  <path d="M129 130L156 73L222 29L185 103Z" fill="#123F69" opacity=".22" transform="translate(0 5)"/>
+  <path d="M128 127L155 70L222 26L183 100Z" fill="url(#logo-needle)"/>
+  <path d="M128 127L222 26L183 100Z" fill="#E99A3C"/>
+  <path d="M128 127L155 70L222 26Z" fill="#FFE6A5"/>
+  <path d="M155 70L222 26L183 100" fill="none" stroke="#FFF1C7" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="128" cy="127" r="10" fill="#FFFFFF"/>
+  <circle cx="128" cy="127" r="4.5" fill="#087F97"/></g>
+  <!-- IBM Plex Sans SemiBold, converted to paths for portable rendering. -->
+  <g aria-label="MedNav" transform="translate(330 207) scale(.164 -.164)"><path transform="translate(0 0)" fill="#102E46" d="M82 0V698H228L333 500L408 357H411L485 500L589 698H735V0H610V496H607L553 390L408 126L265 389L210 501H207V0Z"/>
+<path transform="translate(793 0)" fill="#102E46" d="M285 -12Q208 -12 153.0 21.5Q98 55 68.5 116.5Q39 178 39 262Q39 344 68.0 405.5Q97 467 151.0 500.5Q205 534 281 534Q363 534 415.5 498.0Q468 462 493.5 402.5Q519 343 519 271V229H172V216Q172 160 204.0 125.0Q236 90 299 90Q346 90 377.0 110.5Q408 131 432 161L501 84Q469 41 413.5 14.5Q358 -12 285 -12ZM283 438Q249 438 224.0 422.5Q199 407 185.5 379.5Q172 352 172 316V308H386V317Q386 354 374.0 380.5Q362 407 339.0 422.5Q316 438 283 438Z"/>
+<path transform="translate(1327 0)" fill="#102E46" d="M398 0V87H393Q379 42 340.0 15.0Q301 -12 249 -12Q184 -12 138.5 20.0Q93 52 69.0 113.5Q45 175 45 262Q45 349 69.0 409.5Q93 470 138.5 502.0Q184 534 249 534Q301 534 340.5 507.5Q380 481 393 436H398V740H526V0ZM290 94Q321 94 345.5 104.0Q370 114 384.0 133.0Q398 152 398 179V345Q398 370 384.0 389.0Q370 408 345.5 418.5Q321 429 290 429Q241 429 210.0 395.5Q179 362 179 306V216Q179 161 210.0 127.5Q241 94 290 94Z"/>
+<path transform="translate(1903 0)" fill="#087F91" d="M492 0 282 358 210 503H207V0H82V698H227L437 340L509 195H512V698H637V0Z"/>
+<path transform="translate(2598 0)" fill="#087F91" d="M529 0H458Q429 0 406.5 13.5Q384 27 372 53Q363 70 361 90H355Q342 40 301.5 14.0Q261 -12 203 -12Q123 -12 80.0 30.5Q37 73 37 142Q37 196 63.5 231.0Q90 266 140.0 284.0Q190 302 260 302H349V340Q349 383 326.0 407.5Q303 432 252 432Q207 432 179.5 412.5Q152 393 133 366L57 434Q86 479 134.0 506.5Q182 534 261 534Q366 534 421.5 485.5Q477 437 477 348V102H529ZM349 225H267Q217 225 192.0 208.5Q167 192 167 161V144Q167 113 188.0 97.0Q209 81 246 81Q275 81 298.0 89.5Q321 98 335.0 115.0Q349 132 349 156Z"/>
+<path transform="translate(3133 0)" fill="#087F91" d="M338 0H186L12 522H138L211 297L262 111H269L320 297L391 522H513Z"/></g>
+</svg>

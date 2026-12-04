@@ -1,0 +1,49 @@
+.conf {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-13);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.conf-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.conf-bars > span {
+  width: 3px;
+  border-radius: 1px;
+  background: var(--rule-2);
+}
+
+.conf-bars > span:nth-child(1) {
+  height: 5px;
+}
+.conf-bars > span:nth-child(2) {
+  height: 8px;
+}
+.conf-bars > span:nth-child(3) {
+  height: 11px;
+}
+
+.conf.is-high .conf-bars > .is-on {
+  background: var(--ink-2);
+}
+
+.conf.is-moderate {
+  color: var(--warn);
+}
+.conf.is-moderate .conf-bars > .is-on {
+  background: var(--warn);
+}
+
+.conf.is-low {
+  color: var(--danger);
+}
+.conf.is-low .conf-bars > .is-on {
+  background: var(--danger);
+}

@@ -1,0 +1,269 @@
+version: 1
+domain:
+  id: vascular
+  label: Cerebrovascular surgery and neurointervention
+  describe: >-
+    Open operations on brain vascular lesions and bypass, and catheter treatments: balloon test occlusion,
+    embolization, angioplasty and stents, vasospasm, clot retrieval and intra-arterial drug infusion.
+
+concepts:
+  - id: endovascular_test_occlusion
+    label: Balloon test occlusion
+    describe: >-
+      A balloon is inflated for a while in a head or neck artery through a catheter while the patient is
+      checked neurologically, for example before sacrificing a carotid.
+    families: [endovascular_test_occlusion]
+
+  - id: endovascular_embolization
+    label: Endovascular embolization
+    describe: >-
+      Blocking a vessel or lesion for good through a catheter, with coils, particles, glue or Onyx, plugs,
+      balloons, or a stent used to hold coils in (stent-assisted coiling). Examples: coiling an aneurysm,
+      embolizing an AVM or fistula, embolizing a tumor before surgery, stopping a bleed. Not embolization
+      done through an open craniotomy.
+    families: [endovascular_embolization]
+
+  - id: intracranial_angioplasty_stenting
+    label: Intracranial angioplasty or stent
+    describe: >-
+      Ballooning a narrowed artery inside the head, or placing a stent there, for example for
+      atherosclerosis, or a stent or flow diverter that is the whole treatment of an aneurysm or dissection.
+      Make one instance per vessel. Not ballooning for vasospasm, and not a stent that only supports coils
+      (that belongs to the embolization).
+    families: [intracranial_angioplasty_stenting]
+
+  - id: vasospasm_balloon_dilation
+    label: Balloon angioplasty for vasospasm
+    describe: >-
+      Opening up arteries in spasm inside the head with a balloon, typically after a subarachnoid bleed.
+      Record every vessel ballooned in the session as one procedure.
+    families: [vasospasm_balloon_dilation]
+
+  - id: intracranial_mechanical_thrombectomy
+    label: Stroke thrombectomy
+    describe: >-
+      Removing an acute clot from an artery inside the head with a stent retriever or aspiration catheter,
+      and/or dripping clot-dissolving drug into the artery.
+    families: [intracranial_mechanical_thrombectomy]
+
+  - id: intraarterial_drug_infusion
+    label: Intra-arterial drug infusion (not clot-busting)
+    describe: >-
+      Running a drug other than a clot dissolver into one or more brain territories through a catheter, for
+      example verapamil or nicardipine for spasm.
+    families: [intraarterial_drug_infusion]
+
+  - id: avm_surgery
+    label: AVM resection
+    describe: >-
+      Open removal or obliteration of a brain or dural arteriovenous malformation through a craniotomy.
+      Not endovascular embolization.
+    families: [avm_surgery]
+
+  - id: open_vascular_lesion_occlusion
+    label: Open closure of an aneurysm, AVM or carotid-cavernous fistula
+    describe: >-
+      Closing off a vascular lesion in open surgery by clamping the carotid both inside the head and in the
+      neck, by passing current to clot it, or by embolizing or ballooning it through the craniotomy. Not
+      aneurysm clipping, not a neck clamp alone, and not catheter embolization.
+    families: [open_vascular_lesion_occlusion]
+
+  - id: ec_ic_bypass
+    label: EC-IC bypass
+    describe: >-
+      Sewing an artery from outside the skull to one inside it, for example a superficial temporal artery
+      to MCA bypass.
+    families: [ec_ic_bypass]
+
+facets:
+  embolization_territory:
+    type: enum
+    values: [central_nervous_system, head_neck_non_cns]
+    absent: unknown
+    question: Was the embolization target inside the skull or spinal canal, or elsewhere in the head and neck?
+    statements:
+      central_nervous_system: "The embolization target was inside the skull or spinal canal."
+      head_neck_non_cns: "The embolization target was in the head or neck outside the skull and spinal canal."
+    instruction: >-
+      central_nervous_system for targets inside the skull or spinal canal (aneurysm, brain or cord AVM,
+      dural fistula, meningioma feeders from the dura); head_neck_non_cns for targets outside it (nosebleed,
+      external carotid branches).
+    cues:
+      central_nervous_system: [intracranial, aneurysm, cerebral, spinal cord, dural, AVM, arteriovenous, meningioma, basilar, carotid terminus, middle cerebral]
+      head_neck_non_cns: [external carotid, facial artery, maxillary, epistaxis, neck, scalp, extracranial]
+
+  intracranial_stent_placed:
+    type: bool
+    absent: false
+    question: Was a stent or flow diverter left in this vessel?
+    statements:
+      "yes": "A stent or flow diverter was left in this vessel."
+      "no": "No stent was left in this vessel."
+    cues:
+      "true": [stent, flow divert, Pipeline]
+
+  vasospasm_vessels:
+    type: count
+    absent: unknown
+    question: How many arteries were ballooned for spasm?
+    instruction: Count each artery on its own (a right M1 and a right A1 make two).
+    cues: {}
+
+  vasospasm_territories:
+    type: count
+    absent: unknown
+    question: How many vascular territories did the ballooned arteries lie in?
+    instruction: >-
+      Count the territories among right carotid, left carotid, and vertebrobasilar: a left M1 and a left A1
+      are one territory; a left M1 and the basilar artery are two. One artery means one.
+    cues: {}
+
+  infusion_territories:
+    type: count
+    absent: unknown
+    question: Into how many vascular territories was the drug infused?
+    instruction: >-
+      Count the territories among right carotid, left carotid, and vertebrobasilar; one artery infused means one.
+    cues: {}
+
+  avm_location:
+    type: enum
+    values: [supratentorial, infratentorial, dural]
+    absent: unknown
+    question: Where was the AVM, above the tentorium, below it (cerebellum or brainstem), or in the dura?
+    statements:
+      supratentorial: "The AVM was above the tentorium."
+      infratentorial: "The AVM was below the tentorium."
+      dural: "The AVM was dural."
+    cues:
+      supratentorial: [frontal, temporal, parietal, occipital, supratentorial, hemisphere, sylvian, insular]
+      infratentorial: [cerebell, posterior fossa, infratentorial, brainstem, vermis]
+      dural: [dural arteriovenous, dural AV, dAVF, dural fistula, transverse sinus, sigmoid sinus, tentorial]
+
+  avm_complexity:
+    type: enum
+    values: [simple, complex]
+    absent: unknown
+    question: Did the surgeon call the AVM simple, or complex or hard to reach?
+    statements:
+      simple: "The surgeon described the AVM as simple."
+      complex: "The surgeon described the AVM as complex or hard to reach."
+    instruction: >-
+      Choose complex only when the note says complex or describes a hard approach (deep, eloquent cortex,
+      deep venous drainage); simple only when it says simple, small and superficial, or easy to reach.
+      Otherwise not_documented.
+    cues:
+      simple: [simple, superficial, small, easily]
+      complex: [complex, deep, eloquent, difficult, large, deep venous]
+
+  open_vascular_occlusion_method:
+    type: enum
+    values: [intracranial_and_cervical_carotid_occlusion, electrothrombosis, open_embolization]
+    absent: unknown
+    question: How was the lesion closed off, by clamping the carotid in the head and neck, by electrothrombosis, or by embolizing through the craniotomy?
+    cues:
+      intracranial_and_cervical_carotid_occlusion: [cervical, carotid, neck]
+      electrothrombosis: [electrothrombosis, electric current, electrical]
+      open_embolization: [emboliz, coil, glue, balloon, particle]
+
+families:
+  endovascular_test_occlusion:
+    concept: endovascular_test_occlusion
+    label: Balloon test occlusion
+    members:
+      "61623": {}
+  endovascular_embolization:
+    concept: endovascular_embolization
+    label: Endovascular embolization
+    members:
+      "61624": {embolization_territory: central_nervous_system}
+      "61626": {embolization_territory: head_neck_non_cns}
+  intracranial_angioplasty_stenting:
+    concept: intracranial_angioplasty_stenting
+    label: Intracranial angioplasty or stent
+    members:
+      "61630": {intracranial_stent_placed: false}
+      "61635": {intracranial_stent_placed: true}
+  vasospasm_balloon_dilation:
+    concept: vasospasm_balloon_dilation
+    label: Vasospasm angioplasty, first vessel
+    members:
+      "61640": {}
+  intracranial_mechanical_thrombectomy:
+    concept: intracranial_mechanical_thrombectomy
+    label: Stroke thrombectomy
+    members:
+      "61645": {}
+  intraarterial_drug_infusion:
+    concept: intraarterial_drug_infusion
+    label: Intra-arterial infusion, first territory
+    members:
+      "61650": {}
+  avm_surgery:
+    concept: avm_surgery
+    label: AVM resection
+    members:
+      "61680": {avm_location: supratentorial, avm_complexity: simple}
+      "61682": {avm_location: supratentorial, avm_complexity: complex}
+      "61684": {avm_location: infratentorial, avm_complexity: simple}
+      "61686": {avm_location: infratentorial, avm_complexity: complex}
+      "61690": {avm_location: dural, avm_complexity: simple}
+      "61692": {avm_location: dural, avm_complexity: complex}
+  open_vascular_lesion_occlusion:
+    concept: open_vascular_lesion_occlusion
+    label: Open lesion occlusion
+    members:
+      "61705": {open_vascular_occlusion_method: intracranial_and_cervical_carotid_occlusion}
+      "61708": {open_vascular_occlusion_method: electrothrombosis}
+      "61710": {open_vascular_occlusion_method: open_embolization}
+  ec_ic_bypass:
+    concept: ec_ic_bypass
+    label: EC-IC bypass
+    members:
+      "61711": {}
+
+rules:
+  - id: frequency_61624
+    type: frequency
+    code: "61624"
+    max: 1
+    source: {curated: "MedNav demo: one embolization per field", status: reviewed}
+  - id: frequency_61626
+    type: frequency
+    code: "61626"
+    max: 1
+    source: {curated: "MedNav demo: one embolization per field", status: reviewed}
+  - id: addon_61641
+    type: addon_of
+    code: "61641"
+    primaries: ["61640"]
+    source: {curated: "MedNav demo: extra vessel in the same territory adds to the first vasospasm vessel", status: reviewed}
+  - id: counts_61641
+    type: counts
+    code: "61641"
+    facet: vasospasm_vessels
+    minus: vasospasm_territories
+    source: {curated: "MedNav demo: one unit per extra vessel within an already counted territory", status: reviewed}
+  - id: addon_61642
+    type: addon_of
+    code: "61642"
+    primaries: ["61640"]
+    source: {curated: "MedNav demo: each new territory adds to the first vasospasm vessel", status: reviewed}
+  - id: counts_61642
+    type: counts
+    code: "61642"
+    facet: vasospasm_territories
+    minus: 1
+    when: {facet: vasospasm_vessels, op: ge, value: 2}
+    source: {curated: "MedNav demo: one unit per territory beyond the first", status: reviewed}
+  - id: addon_61651
+    type: addon_of
+    code: "61651"
+    primaries: ["61650"]
+    source: {curated: "MedNav demo: extra infusion territories add to the first", status: reviewed}
+  - id: counts_61651
+    type: counts
+    code: "61651"
+    facet: infusion_territories
+    minus: 1
+    source: {curated: "MedNav demo: one unit per infused territory beyond the first", status: reviewed}

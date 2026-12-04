@@ -1,0 +1,97 @@
+/* The online demo runs the demo cases: the note box is read-only with a short note (below), and the run button and
+   model settings are dimmed; the demo case chips stay active. */
+.entry-actions .btn-primary,
+.topbar-model {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.demo-status {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 100;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #1c2733;
+  color: #fff;
+  font: 500 13px/1.4 "IBM Plex Sans", system-ui, sans-serif;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
+  transition: opacity 0.4s;
+}
+.demo-status.is-ready { background: #087f91; }
+.demo-status.is-error { background: #c0503f; }
+
+/* The note box stays as in the full system (read-only, same placeholder); a compact
+   pill at its foot says what this page runs and links to the repository. Theme tokens, so light and dark both work. */
+.entry-editor { position: relative; }
+.entry-textarea { cursor: default; }
+.demo-note {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 32px);
+  padding: 6px 14px;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  background: var(--bg-1);
+  box-shadow: var(--shadow-1, 0 1px 3px rgb(0 0 0 / 0.08));
+  color: var(--ink-2);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.demo-note a { color: var(--accent); text-decoration: none; }
+.demo-note a:hover { text-decoration: underline; }
+.demo-note-sep { color: var(--muted-2); }
+.demo-note-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: demo-pulse 2s ease-out infinite;
+}
+@keyframes demo-pulse { 0% { box-shadow: 0 0 0 0 var(--accent-glow); } 70%, 100% { box-shadow: 0 0 0 6px transparent; } }
+@media (prefers-reduced-motion: reduce) { .demo-note-dot { animation: none; } }
+@media (max-width: 640px) { .demo-note { white-space: normal; border-radius: 12px; } .demo-note-sep { display: none; } }
+
+/* "i" in the pill: a popover above it on hover, focus or tap; it floats, so the layout never moves. */
+.demo-note-info { position: relative; display: inline-flex; }
+.demo-note-i {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 1px solid var(--rule-2);
+  border-radius: 50%;
+  background: var(--bg-2);
+  color: var(--muted);
+  font: italic 600 11px/15px Georgia, serif;
+  cursor: help;
+}
+.demo-note-i:hover, .demo-note-i:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+.demo-note-pop {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 5;
+  width: 340px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule-2);
+  border-radius: 10px;
+  background: var(--bg-1);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: normal;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.demo-note-info:is(:hover, :focus-within) .demo-note-pop { opacity: 1; transform: translate(-50%, 0); }

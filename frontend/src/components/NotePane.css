@@ -1,0 +1,229 @@
+.note {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-6));
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.note.with-summary {
+  top: calc(var(--header-h) + var(--summary-h) + var(--space-6));
+}
+
+.note-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-1);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-1);
+}
+
+.note-scroll {
+  max-height: calc(100vh - var(--header-h) - var(--space-6) * 2);
+  overflow: auto;
+  padding: var(--space-5) var(--space-6) var(--space-6);
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-2) transparent;
+}
+
+.note.with-summary .note-scroll {
+  max-height: calc(100vh - var(--header-h) - var(--summary-h) - var(--space-6) * 2);
+}
+
+.note-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-13);
+  color: var(--muted);
+}
+
+.note-body {
+  max-width: var(--note-max);
+  font-size: var(--fs-15);
+  line-height: var(--lh-note);
+  color: var(--ink-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Evidence marks: a highlighter stroke that draws in from the left, in the
+   hue of the code the passage supports (--mk, set inline), neutral slate
+   until a code claims it. --mk and --mk-a are registered properties so the
+   hue and the strength transition smoothly instead of snapping. */
+@property --mk {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #8a9bbb;
+}
+
+@property --mk-a {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 26%;
+}
+
+mark.ev {
+  --mk-fill: color-mix(in srgb, var(--mk) var(--mk-a), transparent);
+  /* A thin underline in the code's hue: identity at a glance, even at rest. */
+  --mk-line: linear-gradient(var(--mk), var(--mk));
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(var(--mk-fill), var(--mk-fill)), var(--mk-line);
+  background-repeat: no-repeat;
+  background-position:
+    0 0,
+    0 100%;
+  background-size:
+    100% 100%,
+    100% 2px;
+  padding: 1px 0;
+  box-decoration-break: slice;
+  -webkit-box-decoration-break: slice;
+  animation: hl-in-multi var(--dur-3) var(--ease) both;
+  transition:
+    --mk 520ms var(--ease) var(--mk-delay, 0ms),
+    --mk-a var(--dur-2) var(--ease),
+    box-shadow var(--dur-2) var(--ease);
+}
+
+/* Cited, but no reported code rests on it (or no code has landed yet). */
+mark.ev.is-neutral {
+  --mk-a: 13%;
+  --mk-line: none;
+}
+
+/* Two codes rest on this passage: the underline alternates both hues. */
+mark.ev.is-multi {
+  --mk-line: repeating-linear-gradient(90deg, var(--mk) 0 7px, var(--mk2) 7px 14px);
+}
+
+/* The leading edge belongs to the segment where a passage begins, so an
+   overlapping or nested quote never draws a bar mid-sentence. */
+mark.ev.is-start {
+  border-radius: 2px 0 0 2px;
+  box-shadow: inset 3px 0 0 var(--mk);
+}
+
+mark.ev.is-linked,
+mark.ev.is-pinned {
+  --mk-a: 44%;
+}
+
+mark.ev.is-linked.is-start {
+  box-shadow:
+    inset 3px 0 0 var(--mk),
+    0 0 16px color-mix(in srgb, var(--mk) 40%, transparent);
+}
+
+mark.ev.is-linked:not(.is-start) {
+  box-shadow: 0 0 16px color-mix(in srgb, var(--mk) 40%, transparent);
+}
+
+/* While a code is linked or pinned, every other passage steps back. */
+.note.has-focus mark.ev:not(.is-linked):not(.is-pinned) {
+  --mk-a: 9%;
+  box-shadow: none;
+}
+
+/* Legend: which hue is which code; also a way to link and pin. */
+.note-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1) var(--space-3);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-family: var(--font-code);
+  font-size: var(--fs-12);
+  color: var(--ink-2);
+  transition: color var(--dur-1) var(--ease), background var(--dur-1) var(--ease);
+}
+
+.legend-item:hover {
+  color: var(--ink);
+  background: var(--bg-2);
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--mk) 45%, transparent);
+  box-shadow: inset 2px 0 0 var(--mk);
+}
+
+/* Reading scanline: the system visibly reading the note. */
+.note-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent);
+  box-shadow: 0 0 22px 4px var(--accent-glow);
+  animation: scan 1.4s var(--ease) 1 both;
+}
+
+.note-scan::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 56px;
+  background: linear-gradient(to bottom, transparent, var(--accent-soft));
+}
+
+.note-toggle {
+  display: none;
+  align-self: flex-start;
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 900px) {
+  .note,
+  .note.with-summary {
+    position: static;
+  }
+  .note-scroll,
+  .note.with-summary .note-scroll {
+    max-height: none;
+    padding: var(--space-4) var(--space-5) var(--space-5);
+  }
+  .note.is-collapsed .note-scroll {
+    max-height: 13.5em;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+  .note-toggle {
+    display: inline-flex;
+  }
+}
+
+.note-caption > span:first-child {
+  white-space: nowrap;
+}
+
+.note-caption > span:first-child {
+  font-family: var(--font-code);
+  font-size: var(--fs-11);
+  font-weight: 500;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}

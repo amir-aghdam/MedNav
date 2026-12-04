@@ -1,0 +1,40 @@
+title: Vasospasm treatment
+note: |
+  SYNTHETIC NOTE FOR DEMONSTRATION. NOT A REAL PATIENT.
+
+  PROCEDURE: Endovascular treatment of cerebral vasospasm.
+
+  INDICATION: 47-year-old, day 7 after coiling of a ruptured anterior communicating artery aneurysm, with new right arm weakness, decreased responsiveness, and rising transcranial Doppler velocities.
+
+  ANESTHESIA: General endotracheal anesthesia provided by the anesthesia team.
+
+  DESCRIPTION OF PROCEDURE: The right common femoral artery was accessed under ultrasound guidance, and an image of the patent artery was saved to the record. A 6 French sheath was placed.
+
+  A 6 French guide catheter was advanced into the left internal carotid artery. Angiography showed severe vasospasm of the left M1 segment, which was treated with balloon angioplasty using a compliant balloon, with clear angiographic improvement.
+
+  The guide catheter was then moved to the left vertebral artery. Angiography showed severe vasospasm of the basilar artery, which was also treated with balloon angioplasty, with improvement.
+
+  Finally, the guide catheter was moved to the right internal carotid artery. Moderate spasm of the right M1 segment was treated with verapamil 15 mg infused over 15 minutes into one territory, the right middle cerebral artery.
+
+  Hemostasis was achieved with manual compression. There were no complications.
+
+  FINDINGS: Severe left M1 and basilar vasospasm, improved after angioplasty. Moderate right M1 vasospasm, improved after verapamil. The treated aneurysm is unchanged.
+
+  PLAN: Neurocritical care; transcranial Doppler in the morning.
+actions:
+- {thought: "Start from the root of the guideline graph.", tool: "open_node", node: "root"}
+- {thought: "Femoral access under ultrasound comes first.", tool: "open_node", node: "imaging_guidance"}
+- {thought: "Ultrasound guided the femoral puncture.", tool: "start_procedure", concept: "imaging_guidance", status: "performed", quote: "The right common femoral artery was accessed under ultrasound guidance"}
+- {thought: "", tool: "submit_fact", pid: "p1", facet: "guidance_modality", value: "ultrasound", quote: "under ultrasound guidance"}
+- {thought: "", tool: "submit_fact", pid: "p1", facet: "guidance_purpose", value: "vascular_access", quote: "The right common femoral artery was accessed"}
+- {thought: "The saved image is documented.", tool: "submit_fact", pid: "p1", facet: "us_permanent_image_recorded", value: true, quote: "an image of the patent artery was saved to the record"}
+- {thought: "Sheath placement is part of the access.", tool: "link", pid: "p1", quote: "A 6 French sheath was placed."}
+- {thought: "Now the treatment of the spasm.", tool: "open_node", node: "vascular"}
+- {thought: "The left M1 was ballooned for spasm.", tool: "start_procedure", concept: "vasospasm_balloon_dilation", status: "performed", quote: "severe vasospasm of the left M1 segment, which was treated with balloon angioplasty"}
+- {thought: "The basilar artery was ballooned too, so two arteries in all.", tool: "submit_fact", pid: "p2", facet: "vasospasm_vessels", value: 2, quote: "severe vasospasm of the basilar artery, which was also treated with balloon angioplasty"}
+- {thought: "The left M1 is in the left carotid territory and the basilar in the vertebrobasilar one.", tool: "submit_fact", pid: "p2", facet: "vasospasm_territories", value: 2, quote: "The guide catheter was then moved to the left vertebral artery."}
+- {thought: "The guide catheter and the angiograms serve the angioplasty.", tool: "link", pid: "p2", quote: "A 6 French guide catheter was advanced into the left internal carotid artery."}
+- {thought: "On the right, the spasm was treated with a drug infusion.", tool: "start_procedure", concept: "intraarterial_drug_infusion", status: "performed", quote: "Moderate spasm of the right M1 segment was treated with verapamil 15 mg infused over 15 minutes"}
+- {thought: "One territory is stated.", tool: "submit_fact", pid: "p3", facet: "infusion_territories", value: 1, quote: "into one territory, the right middle cerebral artery"}
+- {thought: "Moving the catheter is part of the infusion.", tool: "link", pid: "p3", quote: "Finally, the guide catheter was moved to the right internal carotid artery."}
+- {thought: "Anesthesia and closure are outside this guideline graph.", tool: "finish", outside_guideline: ["General endotracheal anesthesia provided by the anesthesia team.", "Hemostasis was achieved with manual compression."]}

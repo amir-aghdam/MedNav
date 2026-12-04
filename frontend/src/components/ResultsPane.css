@@ -1,0 +1,250 @@
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.results-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.results-top .stepper {
+  flex: 1;
+  min-width: 0;
+}
+
+.results-stop {
+  flex: none;
+  margin-top: -6px;
+}
+
+.codes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.rejected,
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.siblings {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rejected-list + .siblings .disclosure-head,
+.siblings .disclosure-head {
+  padding: var(--space-3) 0;
+}
+
+.rejected-list:has(+ .siblings) .rejected-row:last-child {
+  border-bottom: 0;
+}
+
+.siblings .disclosure-head {
+  border-top: 1px solid var(--rule);
+}
+
+.siblings-count {
+  flex: none;
+  font-size: var(--fs-14);
+  color: var(--ink-2);
+}
+
+.siblings-codes {
+  min-width: 0;
+  font-family: var(--font-code);
+  font-size: var(--fs-13);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rejected-list.is-siblings .rejected-row {
+  animation: none;
+}
+
+.rejected-list.is-siblings .rejected-row:last-child {
+  border-bottom: 0;
+}
+
+.rejected-list,
+.questions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rejected-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--rule);
+  animation: rise var(--dur-2) var(--ease) both;
+}
+
+.rejected-row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rejected-code {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-14);
+  color: var(--muted);
+  padding-top: 1px;
+}
+
+.rejected-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rejected-desc {
+  font-size: var(--fs-14);
+  color: var(--ink-2);
+}
+
+.rejected-reason {
+  font-size: var(--fs-14);
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* Questions: amber marks them as the one thing to act on; the cards themselves stay calm. */
+.questions {
+  gap: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  animation: rise var(--dur-2) var(--ease) both;
+  animation-delay: 380ms;
+}
+
+.questions-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  color: var(--warn);
+}
+
+.questions-mark {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: var(--fs-12);
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--warn);
+}
+
+.questions-list {
+  gap: var(--space-2);
+}
+
+.question {
+  font-size: var(--fs-15);
+  line-height: 1.5;
+  color: var(--ink);
+  padding-left: calc(18px + var(--space-2));
+  text-wrap: pretty;
+}
+
+.failure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-1);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--danger);
+  border-radius: var(--radius-2);
+  animation: rise var(--dur-2) var(--ease) both;
+}
+
+.failure-title {
+  font-size: var(--fs-16);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.failure-message {
+  font-size: var(--fs-14);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.failure-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.stopped {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--rule-2);
+  border-radius: var(--radius-2);
+  animation: rise var(--dur-2) var(--ease) both;
+}
+
+.stopped-text {
+  font-size: var(--fs-14);
+  color: var(--muted);
+}
+
+.notice {
+  font-size: var(--fs-14);
+  line-height: 1.5;
+  color: var(--ink-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--rule-2);
+  border-left: 2px solid var(--warn);
+  border-radius: var(--radius-2);
+  background: var(--bg-1);
+  animation: rise var(--dur-2) var(--ease) both;
+}
+
+.results-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-14);
+}
+
+.results-line-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.results-line-state { font-weight: 600; color: var(--ink); }
+.results-line-meta { font-family: var(--font-code); font-size: var(--fs-12); color: var(--muted); }

@@ -1,0 +1,28 @@
+[project]
+name = "mednav"
+version = "0.1.0"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+description = "MedNav: a guideline-graph navigation agent for evidence-grounded procedure coding."
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.8",
+    "pyyaml>=6.0",
+    "networkx>=3.4",
+    "httpx>=0.27",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "anthropic>=2.14",
+    "jsonschema>=4.23",
+    "reportlab>=4.2",
+]
+
+[project.scripts]
+mednav = "mednav.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mednav"]

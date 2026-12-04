@@ -1,0 +1,162 @@
+.entry {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(24px, 7vh, 96px) var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.6vh, 32px);
+  animation: fade-in var(--dur-2) var(--ease) both;
+}
+
+.entry.is-leaving {
+  animation: fade-out var(--dur-1) var(--ease) forwards;
+  pointer-events: none;
+}
+
+.entry-title {
+  text-align: center;
+  font-size: clamp(1.75rem, 1.1rem + 1.8vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* "coded." is set in the face every code is set in, and underlined once in
+   the accent as the page settles: the promise of the product in one word. */
+.entry-title-end {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-code);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  margin-right: 0.02em;
+}
+
+.entry-title-end::after {
+  content: "";
+  position: absolute;
+  left: 0.04em;
+  right: 0.04em;
+  bottom: -0.06em;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 18px var(--accent-glow);
+  transform-origin: left center;
+  animation: draw-x 700ms var(--ease) 260ms both;
+}
+
+.entry-textarea {
+  display: block;
+  width: 100%;
+  /* Fixed height: a long paste scrolls inside the box instead of growing it. */
+  height: clamp(200px, 36vh, 440px);
+  padding: 20px 22px;
+  background: var(--bg-1);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-2);
+  color: var(--ink);
+  font-size: var(--fs-16);
+  line-height: var(--lh-body);
+  resize: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-2) transparent;
+  transition:
+    border-color var(--dur-1) var(--ease),
+    box-shadow var(--dur-1) var(--ease),
+    background var(--dur-2) var(--ease);
+}
+
+.entry-textarea::placeholder {
+  color: var(--muted-2);
+}
+
+.entry-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.entry-hint {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--fs-13);
+  color: var(--muted);
+}
+
+.entry-count {
+  margin-left: var(--space-3);
+}
+
+.entry-count.is-over {
+  color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .entry {
+    padding: var(--space-7) var(--space-4) var(--space-6);
+  }
+  .entry-row .btn-primary {
+    width: 100%;
+  }
+}
+
+.entry-actions { display: inline-flex; gap: var(--space-2); align-items: center; }
+.entry-demos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.entry-demos-label { font-size: var(--fs-13); color: var(--muted); margin-right: var(--space-1); }
+.entry-demos-label span { font-size: 0.8em; margin-right: 4px; color: var(--accent); }
+.entry-chip {
+  padding: 5px 12px;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  background: var(--bg-1);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--fs-13);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.entry-chip:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.entry-chip:disabled { opacity: 0.5; cursor: default; }
+.entry-error { margin-top: var(--space-2); font-size: var(--fs-13); color: var(--danger, #c0503f); }
+
+.entry-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: calc(-1 * clamp(4px, 1vh, 12px));
+}
+.entry-brand img { width: clamp(44px, 6.5vh, 64px); height: clamp(44px, 6.5vh, 64px); filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--accent) 22%, transparent)); }
+.entry-wordmark {
+  font-size: clamp(1.6rem, 3.6vh, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.entry-wordmark span { color: #0b8291; }
+:root:is([data-theme="dark"], [data-theme="ocean"], [data-theme="nebula"], [data-theme="graphite"]) .entry-wordmark span { color: #3cc6cf; }

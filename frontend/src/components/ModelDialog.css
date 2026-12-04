@@ -1,0 +1,102 @@
+.model-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: color-mix(in srgb, var(--ink) 40%, transparent);
+  animation: fade-in var(--dur-1) var(--ease) both;
+}
+
+.model-dialog {
+  width: min(460px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: 14px;
+  background: var(--bg-1);
+  box-shadow: var(--shadow-2);
+}
+
+.model-dialog:focus { outline: none; }
+
+.model-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.model-head h2 {
+  font-size: var(--fs-16);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.model-close {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.model-server {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-2);
+  font-size: var(--fs-13);
+  color: var(--ink);
+  text-align: left;
+  transition: border-color var(--dur-1) var(--ease);
+}
+
+.model-server:hover { border-color: var(--accent); }
+.model-server .mono { color: var(--muted); font-size: var(--fs-12); }
+
+.model-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.model-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs-12);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.model-form input,
+.model-form select {
+  padding: 8px 10px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-2);
+  background: var(--bg-2);
+  font-size: var(--fs-14);
+  color: var(--ink);
+}
+
+.model-form input:focus,
+.model-form select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.model-note {
+  font-size: var(--fs-12);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.model-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+kb/build/
+runs/
+.env
+.venv/
+__pycache__/

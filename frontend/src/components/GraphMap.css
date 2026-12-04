@@ -1,0 +1,267 @@
+.graphmap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+}
+
+.graphmap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.graphmap-ticker {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-width: 0;
+  font-size: var(--fs-14);
+}
+
+.graphmap-step {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-code);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.graphmap-what {
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.graphmap-what.is-muted { color: var(--muted); }
+
+.graphmap-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.graphmap-controls input[type="range"] {
+  width: 160px;
+  accent-color: var(--accent);
+}
+
+.graphmap-replay {
+  padding: 6px 12px;
+  font-size: var(--fs-13);
+}
+
+.graphmap-canvas {
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2);
+  background: var(--bg-1);
+  max-height: calc(100vh - 260px);
+}
+
+.graphmap-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 720px; /* narrow screens scroll instead of shrinking the labels */
+}
+
+/* Edges: drawn from the edge of one box to the next, never through text. */
+.gm-edge {
+  fill: none;
+  stroke: var(--rule-2);
+  stroke-width: 1.2;
+  transition: stroke var(--dur-2) var(--ease), stroke-width var(--dur-2) var(--ease);
+}
+
+.gm-stop-a { stop-color: var(--accent); }
+.gm-stop-b { stop-color: var(--accent-2); }
+
+.gm-edge.is-walked {
+  stroke: url(#gm-walk);
+  stroke-width: 2;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 0;
+  animation: gm-draw var(--dur-3) var(--ease) both;
+}
+
+.gm-edge.is-path {
+  stroke: var(--ink);
+  stroke-width: 2.6;
+}
+
+@keyframes gm-draw {
+  from { stroke-dashoffset: 900; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* While the model navigates, current flows along the walked path. */
+.graphmap.is-live .gm-edge.is-walked {
+  stroke-dasharray: 5 7;
+  animation: gm-flow 0.9s linear infinite;
+}
+
+@keyframes gm-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+/* Root, domain and procedure boxes */
+.gm-box {
+  fill: var(--bg-1);
+  stroke: var(--rule-2);
+  stroke-width: 1;
+  transition: fill var(--dur-2) var(--ease), stroke var(--dur-2) var(--ease);
+}
+
+.gm-label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--muted);
+}
+
+.gm-node.is-visited .gm-box { stroke: var(--accent); stroke-width: 1.4; }
+.gm-node.is-visited .gm-label { fill: var(--ink-2); }
+.gm-node.is-recorded .gm-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+.gm-node.is-recorded .gm-label { fill: var(--ink); font-weight: 600; }
+.gm-node.is-path .gm-box { stroke: var(--ink); stroke-width: 2; }
+.gm-node.is-path .gm-label { fill: var(--ink); font-weight: 600; }
+.gm-node.is-root .gm-box { fill: var(--ink); stroke: var(--ink); }
+.gm-node.is-root .gm-label { fill: var(--bg-1); font-weight: 600; }
+
+.gm-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gm-pulse 1.1s ease-out infinite;
+}
+
+@keyframes gm-pulse {
+  from { transform: scale(0.96); opacity: 0.9; }
+  to { transform: scale(1.12, 1.6); opacity: 0; }
+}
+
+/* Code leaves: the code, the facet values that select it, and its descriptor */
+.gm-dot {
+  fill: var(--bg-1);
+  stroke: var(--muted-2);
+  stroke-width: 1.4;
+}
+
+.gm-node.is-code { cursor: pointer; }
+.gm-node.is-code:focus-visible { outline: none; }
+.gm-node.is-code:focus-visible .gm-dot { stroke: var(--ink); stroke-width: 3; }
+.gm-node.is-reported .gm-dot { fill: var(--hue); stroke: var(--hue); }
+.gm-node.is-selected .gm-dot { stroke: var(--ink); stroke-width: 3; }
+.gm-node.is-removed .gm-dot { fill: var(--bg-1); stroke: var(--danger); stroke-dasharray: 2 2; }
+
+.gm-strike {
+  stroke: var(--danger);
+  stroke-width: 1.6;
+}
+
+.gm-code {
+  font-size: 12.5px;
+  font-weight: 500;
+  fill: var(--muted);
+}
+
+.gm-node.is-reported .gm-code { fill: var(--hue); font-weight: 600; }
+.gm-node.is-removed .gm-code { fill: var(--danger); text-decoration: line-through; }
+
+.gm-cond {
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--muted);
+}
+
+.gm-node.is-reported .gm-cond { fill: var(--accent); }
+
+.gm-detail {
+  font-size: 11.5px;
+  fill: var(--muted-2);
+}
+
+.gm-node.is-reported .gm-detail { fill: var(--ink-2); }
+.gm-node.is-removed .gm-detail { fill: var(--danger); }
+
+/* Facts the executor must ask about */
+.gm-ask circle { fill: var(--warn); stroke: var(--bg-1); stroke-width: 2; }
+.gm-ask text {
+  fill: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-family: var(--font-ui);
+}
+
+/* Legend */
+.graphmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-12);
+  color: var(--muted);
+}
+
+.graphmap-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lg {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.6px solid var(--muted-2);
+  background: var(--bg-1);
+}
+
+.lg.is-visited { border-radius: 3px; border-color: var(--accent); }
+.lg.is-recorded { border-radius: 3px; background: var(--accent-soft); border-color: var(--accent); }
+.lg.is-reported { background: var(--code-1); border-color: var(--code-1); }
+.lg.is-removed { border-color: var(--danger); border-style: dashed; }
+.lg.is-ask {
+  width: 13px;
+  height: 13px;
+  border: 0;
+  background: var(--warn);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+
+.graphmap-focus {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule-2);
+  font-family: var(--font-code);
+  font-size: var(--fs-11);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+
+.graphmap-focus:hover { border-color: var(--accent); color: var(--ink); }
+.graphmap-focus.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+.graphmap-mode { display: inline-flex; border: 1px solid var(--rule-2); border-radius: 8px; overflow: hidden; }
+.graphmap-mode button { padding: 4px 10px; font-size: var(--fs-12); color: var(--muted); }
+.graphmap-mode button[aria-checked="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
