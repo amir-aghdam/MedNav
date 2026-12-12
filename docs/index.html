@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedNav: Grounding LLM Agents in Executable Guideline Graphs for Surgical Procedure Coding</title>
+  <meta name="description" content="MedNav grounds an LLM agent in an executable knowledge graph of coding guidelines: the model navigates and quotes the note, a deterministic executor decides the codes, and the surgeon answers what the note leaves out.">
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="static/css/style.css?v=d97fb0cd57">
+</head>
+<body>
+
+<header class="hero">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="static/images/logo-dark.svg">
+    <img class="logo" src="static/images/logo.svg" alt="MedNav" width="300" height="99">
+  </picture>
+  <h1>Grounding LLM Agents in Executable Guideline Graphs for Surgical Procedure Coding</h1>
+
+  <p class="authors">Amir Aghdam &nbsp;·&nbsp; Shawn Bonk &nbsp;·&nbsp; Mahdi Alizadeh<br><span class="affiliation">Jefferson Health, Philadelphia, PA, USA</span></p>
+
+  <nav class="links" aria-label="Project links">
+    <a class="button" href="https://arxiv.org/abs/2612.11687">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>Paper
+    </a>
+    <a class="button" href="https://github.com/amir-aghdam/MedNav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Code
+    </a>
+    <a class="button" href="demo/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg>Live demo
+    </a>
+    <a class="button" href="#video">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg>Video
+    </a>
+  </nav>
+</header>
+
+<main>
+  <section id="video">
+    <video class="video" controls preload="metadata" playsinline poster="static/videos/mednav-demo-poster.jpg?v=4d84a9ec52">
+      <source src="static/videos/mednav-demo.mp4?v=1886bf4aec" type="video/mp4">
+      <a href="static/videos/mednav-demo.mp4?v=1886bf4aec">Download the demo video (MP4)</a>
+    </video>
+    <p class="video-caption">A 2-minute walkthrough: the LLM reads the note, the executor decides the codes, and the surgeon
+      answers what the note leaves out. The navigation of the synthetic note is recorded; everything else runs live.</p>
+  </section>
+
+  <section>
+    <h2>Overview</h2>
+    <p>
+      Procedure coding turns an operative note into the CPT codes that drive billing, and it must be exact:
+      every code has to follow from what the surgeon documented and obey billing rules that interact and change
+      every year. MedNav keeps the language model away from that decision.
+    </p>
+    <ul class="points">
+      <li><b>The model navigates, it never names a code.</b> An LLM agent walks a knowledge graph compiled from
+        coding guidelines and records each fact with a verbatim quote from the note.</li>
+      <li><b>A deterministic executor decides.</b> It chooses between sibling codes, applies add-on, bundling and
+        unit rules, and checks every encoded rule before a code is shown.</li>
+      <li><b>When the note is silent, it asks.</b> A missing fact becomes one targeted question for the surgeon,
+        and the answer updates the codes instantly, with no new model call.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <figure class="figure">
+      <img src="static/images/mednav-workflow.png" width="2400" height="1405" loading="lazy" style="max-width: 100%; height: auto"
+        alt="MedNav workflow. A: coding guidelines are compiled once into an executable knowledge graph. B: per note, an LLM agent walks the graph and records quoted facts, and a deterministic executor decides the codes. C: when a deciding fact is missing, the surgeon answers a one-tap question and the executor re-runs without a model call.">
+      <figcaption>(A) Guidelines are compiled once into an executable graph. (B) Per note, the LLM walks the graph and quotes the
+        facts; a deterministic executor decides the codes. (C) A missing fact becomes one question; the answer re-runs the
+        executor without a model call.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Try it</h2>
+    <div class="cards">
+      <a class="card" href="demo/">
+        <h3>In your browser</h3>
+        <p>Open the live demo and pick one of three demo cases. Everything runs in your browser: answer the
+          surgeon's questions, explore the graph and download the report.</p>
+      </a>
+      <a class="card" href="https://github.com/amir-aghdam/MedNav#quick-start">
+        <h3>On your machine</h3>
+        <p>Run MedNav with a model you host (vLLM, Ollama, LM Studio) so notes never leave your network.</p>
+      </a>
+      <a class="card" href="https://github.com/amir-aghdam/MedNav#using-your-own-graph">
+        <h3>With your own graph</h3>
+        <p>Write your coding rules as YAML, compile them, and MedNav navigates them with any model.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="citation">
+    <h2>Citation</h2>
+    <pre class="bibtex">@misc{aghdam2026mednav,
+  title         = {{MedNav}: Grounding LLM Agents in Executable Guideline Graphs for Surgical Procedure Coding},
+  author        = {Aghdam, Amir and Bonk, Shawn and Alizadeh, Mahdi},
+  year          = {2026},
+  eprint        = {2612.11687},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2612.11687}
+}</pre>
+  </section>
+</main>
+
+<footer>
+  <p>Page adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project
+    Page Template</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+</footer>
+
+</body>
+</html>

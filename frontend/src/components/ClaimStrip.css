@@ -1,0 +1,136 @@
+.claim-open {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: open-rows 420ms var(--ease) both;
+}
+
+.claim-inner {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.claim-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-14);
+}
+
+.claim-state {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.claim-meta {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.claim-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-3);
+}
+
+.claim-tiles > li {
+  display: flex;
+  animation: rise var(--dur-2) var(--ease) both;
+  animation-delay: calc(140ms + var(--i) * 110ms);
+}
+
+.claim-tile {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  text-align: left;
+  overflow: hidden;
+  border-radius: var(--radius-2);
+  border: 1px solid color-mix(in srgb, var(--hue) 22%, var(--rule));
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--hue) 14%, transparent), transparent 70%),
+    var(--bg-1);
+  transition:
+    border-color var(--dur-1) var(--ease),
+    background-color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+
+.claim-tile:hover,
+.claim-tile:focus-visible {
+  border-color: color-mix(in srgb, var(--hue) 55%, var(--rule));
+  background-color: var(--bg-2);
+}
+
+.claim-tile.is-pinned {
+  border-color: var(--hue);
+  box-shadow: 0 0 0 1px var(--hue), 0 8px 28px -12px var(--hue);
+}
+
+.claim-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--hue);
+  transform-origin: left center;
+  animation: draw-x 520ms var(--ease) both;
+  animation-delay: calc(260ms + var(--i) * 110ms);
+}
+
+.claim-line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.claim-code {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-28);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--hue);
+  animation: settle-glow 1100ms var(--ease) both;
+  animation-delay: calc(260ms + var(--i) * 110ms);
+}
+
+.claim-mod {
+  font-family: var(--font-code);
+  font-size: var(--fs-18);
+  color: var(--ink-2);
+}
+
+.claim-units {
+  font-size: var(--fs-14);
+  color: var(--muted);
+}
+
+.claim-name {
+  font-size: var(--fs-14);
+  line-height: 1.4;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-wrap: pretty;
+}
+
+.claim-tile .conf {
+  margin-top: auto;
+  padding-top: var(--space-1);
+}

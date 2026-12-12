@@ -1,0 +1,102 @@
+version: 1
+domain:
+  id: imaging_guidance
+  label: Imaging guidance
+  describe: >-
+    Fluoroscopy, CT, MRI or ultrasound used to steer a needle or catheter, billed next to a procedure whose own
+    code leaves it out, such as ultrasound for arterial access.
+
+concepts:
+  - id: imaging_guidance
+    label: Imaging guidance
+    describe: >-
+      Imaging the operator used, and wrote down, to steer a needle or catheter: ultrasound or fluoroscopy
+      for vessel access, CT or MRI to aim a needle, CT for stereotactic targeting, or CT watching an
+      ablation. Record it as a procedure of its own whenever the note describes it. Fluoroscopy used only
+      to check the level in open surgery is not guidance, and neither is the imaging built into an
+      endovascular procedure.
+    families: [imaging_guidance]
+
+facets:
+  us_permanent_image_recorded:
+    type: bool
+    absent: unknown
+    question: Was an ultrasound image of the punctured vessel saved to the record?
+    statements:
+      "yes": "An ultrasound image of the punctured vessel was saved."
+      "no": "No ultrasound image of the punctured vessel was saved."
+  guidance_modality:
+    type: enum
+    values: [fluoroscopy, ct, mri, ultrasound]
+    absent: unknown
+    question: Which imaging was used, fluoroscopy, CT, MRI or ultrasound?
+    statements:
+      fluoroscopy: "Fluoroscopy was used for guidance."
+      ct: "CT was used for guidance."
+      mri: "MRI was used for guidance."
+      ultrasound: "Ultrasound was used for guidance."
+    cues:
+      fluoroscopy: [fluoro, C-arm, x-ray, AP and lateral]
+      ct: [CT, computed tomography, O-arm]
+      mri: [MRI, MR, magnetic resonance]
+      ultrasound: [ultrasound, sonograph, US-guided]
+  guidance_purpose:
+    type: enum
+    values: [needle_spine_paraspinous, needle_other, central_venous_access, vascular_access, stereotactic_localization, ablation_monitoring]
+    absent: unknown
+    question: What was the imaging steering?
+    instruction: >-
+      needle_spine_paraspinous is a needle or catheter end aimed at the spine or the tissue beside it
+      (epidural, intrathecal, disc, facet); needle_other is a needle anywhere else, such as a nerve block or
+      a biopsy; vascular_access is getting into an artery or vein for a catheter procedure.
+    cues:
+      needle_spine_paraspinous: [epidural, subarachnoid, intrathecal, spine, spinal, paraspinous, disc, facet, sacroiliac, lumbar, cervical, thoracic]
+      needle_other: [needle, biopsy, aspiration, injection, nerve block]
+      central_venous_access: [central venous, port, PICC, venous access]
+      vascular_access: [femoral artery, radial artery, arterial access, vascular access, access]
+      stereotactic_localization: [stereotactic, localization]
+      ablation_monitoring: [ablation]
+
+families:
+  imaging_guidance:
+    concept: imaging_guidance
+    label: Imaging guidance
+    members:
+      "77001": {guidance_modality: fluoroscopy, guidance_purpose: central_venous_access}
+      "77011": {guidance_modality: ct, guidance_purpose: stereotactic_localization}
+      "77012": {guidance_modality: ct, guidance_purpose: [needle_spine_paraspinous, needle_other]}
+      "77013": {guidance_modality: ct, guidance_purpose: ablation_monitoring}
+      "77021": {guidance_modality: mri, guidance_purpose: [needle_spine_paraspinous, needle_other]}
+      "76942": {guidance_modality: ultrasound, guidance_purpose: [needle_spine_paraspinous, needle_other]}
+      "76937": {guidance_modality: ultrasound, guidance_purpose: vascular_access}
+
+rules:
+  - id: addon_77001
+    type: addon_of
+    code: "77001"
+    any_primary: true
+    source: {curated: "MedNav demo: venous access fluoroscopy is billed with the access procedure", status: reviewed}
+
+  - id: addon_76937
+    type: addon_of
+    code: "76937"
+    any_primary: true
+    source: {curated: "MedNav demo: access ultrasound is billed with the catheter procedure it served", status: reviewed}
+
+  - id: requires_doc_76937
+    type: requires_doc
+    code: "76937"
+    when: {facet: us_permanent_image_recorded, op: is, value: true}
+    reason: Access ultrasound is billable only when an image of the vessel was kept.
+    source: {curated: "MedNav demo: access ultrasound needs a saved image", status: reviewed}
+
+  # Every catheter procedure starts with getting into a vessel. When the agent records one but not the
+  # guidance used for the access, the executor adds the guidance step and asks how access was obtained.
+  - id: implied_access_guidance
+    type: implied_by
+    code: "76937"
+    primaries: ["36221", "36222", "36223", "36224", "36225", "36226", "36011", "36012", "37215", "37216",
+                "61624", "61626", "61630", "61635", "61640", "61645", "61650", "75710", "75716"]
+    when: {facet: guidance_purpose, op: is, value: vascular_access}
+    reason: A catheter procedure is in the note, but not how the vessel was accessed.
+    source: {curated: "MedNav demo: every catheter procedure has an access step", status: reviewed}

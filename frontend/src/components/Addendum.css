@@ -1,0 +1,110 @@
+.addendum {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.addendum.is-empty p,
+.addendum-intro {
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+.addendum-edit {
+  width: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-2);
+  background: var(--bg-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-14);
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.addendum-edit:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.addendum-refresh {
+  align-self: flex-start;
+  font-size: var(--fs-13);
+  color: var(--warn);
+  text-decoration: underline;
+}
+
+.addendum-signrow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.addendum-signrow label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs-12);
+  color: var(--muted);
+}
+
+.addendum-signrow input {
+  padding: 8px 10px;
+  min-width: 220px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-1);
+  background: var(--bg-1);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-14);
+}
+
+.addendum-signed {
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ok);
+  border-radius: var(--radius-2);
+  background: var(--bg-1);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+.addendum-text {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  font-family: var(--font-ui);
+  font-size: var(--fs-14);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+
+.addendum-sig {
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--rule);
+  background: var(--bg-2);
+  font-size: var(--fs-13);
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.addendum-check {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ok);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.addendum-actions {
+  display: flex;
+  gap: var(--space-2);
+}

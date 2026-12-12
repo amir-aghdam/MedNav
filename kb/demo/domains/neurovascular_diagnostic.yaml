@@ -1,0 +1,228 @@
+version: 1
+domain:
+  id: neurovascular_diagnostic
+  label: Neuroangiography and vascular access
+  describe: >-
+    Diagnostic catheter studies of the arteries to the brain, face and neck, stenting of the carotid in the neck, limb
+    angiograms, venous sampling catheters and arterial lines.
+
+concepts:
+  - id: aortic_arch_angiography
+    label: Arch aortogram
+    describe: >-
+      Contrast injected from a catheter sitting in the aortic arch, filming the great vessels without the
+      catheter entering any of them.
+    families: [aortic_arch_angiography]
+
+  - id: carotid_angiography
+    label: Carotid angiogram, one side
+    describe: >-
+      The catheter enters the carotid system on one side and that territory is filmed. Make one instance for
+      each side studied, and record how far up the carotid the catheter went and whether head views were
+      taken.
+    families: [carotid_angiography]
+
+  - id: vertebral_angiography
+    label: Vertebral angiogram, one side
+    describe: >-
+      The catheter is placed on one side to film the vertebral and posterior circulation, either from the
+      subclavian or from inside the vertebral artery. One instance per side.
+    families: [vertebral_angiography]
+
+  - id: external_carotid_angiography
+    label: External carotid angiogram, one side
+    describe: >-
+      The catheter is steered into the external carotid branch and its territory (face, scalp, dura) is
+      filmed. One instance per side.
+    families: [external_carotid_angiography]
+
+  - id: intracranial_branch_angiography
+    label: Intracranial branch angiogram
+    describe: >-
+      A microcatheter or catheter is taken past the main neck vessel into a named branch inside the head
+      (for example an MCA or PICA run). One instance per branch.
+    families: [intracranial_branch_angiography]
+
+  - id: carotid_stenting
+    label: Carotid stent in the neck
+    describe: >-
+      A stent is deployed across a narrowing of the carotid in the neck through a catheter, with or without
+      a balloon.
+    families: [carotid_stenting]
+
+  - id: extremity_angiography
+    label: Limb angiogram
+    describe: >-
+      Filming of an artery in a limb. It counts as its own study only when the images are read and the
+      findings written up (size, flow, narrowing). A quick run through the sheath to look at the puncture
+      belongs to the access: link it to the access instead.
+    families: [extremity_angiography]
+
+  - id: selective_venous_catheterization
+    label: Venous catheter in a branch vein
+    describe: >-
+      A catheter steered into a specific vein or sinus, for example the jugular, a dural sinus or the
+      petrosal sinus for sampling.
+    families: [selective_venous_catheterization]
+
+  - id: arterial_line
+    label: Arterial line
+    describe: >-
+      A small catheter put into an artery through the skin by the operating physician, for pressure
+      monitoring or blood draws.
+    families: [arterial_line]
+
+facets:
+  carotid_vessel_selected:
+    type: enum
+    values: [common_carotid_or_innominate, internal_carotid]
+    absent: unknown
+    question: On this side, how far did the catheter go, the common carotid (or innominate) or up into the internal carotid?
+    statements:
+      common_carotid_or_innominate: "On this side the catheter went no further than the common carotid or innominate."
+      internal_carotid: "On this side the catheter was advanced into the internal carotid artery."
+    instruction: Use the furthest carotid position reached on this side.
+  carotid_imaging:
+    type: enum
+    values: [cervical_only, intracranial]
+    absent: unknown
+    question: On this side, were head views taken, or only neck views?
+    statements:
+      cervical_only: "Only neck views were taken on this side."
+      intracranial: "Head views were taken on this side."
+    instruction: >-
+      intracranial when any runs show the vessels inside the head (cranial AP or lateral views, or findings
+      in vessels such as the MCA or ACA); cervical_only when the runs cover the neck alone.
+  vertebral_vessel_selected:
+    type: enum
+    values: [subclavian_or_innominate, vertebral]
+    absent: unknown
+    question: On this side, was the vertebral filmed from the subclavian (or innominate), or with the catheter inside the vertebral artery?
+    statements:
+      subclavian_or_innominate: "The vertebral was filmed from the subclavian (or innominate) artery."
+      vertebral: "The catheter was placed in the vertebral artery itself."
+  embolic_protection_used:
+    type: bool
+    absent: unknown
+    question: Was a filter or other embolic protection device used during the carotid stent?
+    statements:
+      "yes": "An embolic protection device was used during the carotid stent."
+      "no": "No embolic protection device was used."
+  extremity_angiography_sides:
+    type: enum
+    values: [unilateral, bilateral]
+    absent: unknown
+    question: Did the limb angiogram cover one limb or both?
+    statements:
+      unilateral: "One limb was imaged."
+      bilateral: "Both limbs were imaged."
+  extremity_angiography_purpose:
+    type: enum
+    values: [extremity_evaluation, access_site_only]
+    absent: unknown
+    question: Was the limb angiogram a real study of the limb arteries with a written read, or just a look at the puncture site (for example before a closure device)?
+    statements:
+      extremity_evaluation: "The limb angiogram assessed the limb arteries, and its findings are reported."
+      access_site_only: "The limb run only showed the puncture site."
+    instruction: >-
+      extremity_evaluation when the limb arteries are assessed and the findings are written up;
+      access_site_only when the run only shows the puncture.
+  venous_selectivity:
+    type: enum
+    values: [first_order, second_order_or_more]
+    absent: unknown
+    question: Did the venous catheter stop in a main branch such as the jugular, or go further into a sinus or smaller vein?
+    statements:
+      first_order: "The venous catheter stayed in a main branch vein."
+      second_order_or_more: "The venous catheter went on into a smaller vein or sinus."
+
+families:
+  aortic_arch_angiography:
+    concept: aortic_arch_angiography
+    label: Arch aortogram
+    members:
+      "36221": {}
+  carotid_angiography:
+    concept: carotid_angiography
+    label: Carotid angiogram
+    members:
+      "36222": {carotid_vessel_selected: common_carotid_or_innominate, carotid_imaging: cervical_only}
+      "36223": {carotid_vessel_selected: common_carotid_or_innominate, carotid_imaging: intracranial}
+      "36224": {carotid_vessel_selected: internal_carotid, carotid_imaging: intracranial}
+  vertebral_angiography:
+    concept: vertebral_angiography
+    label: Vertebral angiogram
+    members:
+      "36225": {vertebral_vessel_selected: subclavian_or_innominate}
+      "36226": {vertebral_vessel_selected: vertebral}
+  external_carotid_angiography:
+    concept: external_carotid_angiography
+    label: External carotid angiogram (add-on)
+    members:
+      "36227": {}
+  intracranial_branch_angiography:
+    concept: intracranial_branch_angiography
+    label: Intracranial branch angiogram (add-on)
+    members:
+      "36228": {}
+  carotid_stenting:
+    concept: carotid_stenting
+    label: Carotid stent
+    members:
+      "37215": {embolic_protection_used: true}
+      "37216": {embolic_protection_used: false}
+  extremity_angiography:
+    concept: extremity_angiography
+    label: Limb angiogram
+    members:
+      "75710": {extremity_angiography_sides: unilateral, extremity_angiography_purpose: extremity_evaluation}
+      "75716": {extremity_angiography_sides: bilateral, extremity_angiography_purpose: extremity_evaluation}
+    not_reported_when:
+      - {facet: extremity_angiography_purpose, value: access_site_only, reason: "A look at the puncture site is part of getting access, so it is not billed as a limb study."}
+  selective_venous_catheterization:
+    concept: selective_venous_catheterization
+    label: Venous branch catheter
+    members:
+      "36011": {venous_selectivity: first_order}
+      "36012": {venous_selectivity: second_order_or_more}
+  arterial_line:
+    concept: arterial_line
+    label: Arterial line
+    members:
+      "36620": {}
+
+rules:
+  - id: addon_36227
+    type: addon_of
+    code: "36227"
+    primaries: ["36222", "36223", "36224"]
+    source: {curated: "MedNav demo: external carotid runs ride on a carotid study", status: reviewed}
+  - id: addon_36228
+    type: addon_of
+    code: "36228"
+    primaries: ["36223", "36224", "36225", "36226"]
+    source: {curated: "MedNav demo: branch runs ride on a carotid or vertebral study that includes the head", status: reviewed}
+  - id: excluded_by_36221
+    type: excluded_by
+    code: "36221"
+    primaries: ["36222", "36223", "36224", "36225", "36226"]
+    reason: Once a neck vessel is selected, the arch run is folded into that selective study.
+    source: {curated: "MedNav demo: arch run folds into selective studies", status: reviewed}
+  - id: excluded_by_36222
+    type: excluded_by
+    code: "36222"
+    primaries: ["37215", "37216"]
+    reason: The carotid stent already covers catheterizing and filming that carotid.
+    source: {curated: "MedNav demo: carotid stent covers its carotid study", status: reviewed}
+  - id: excluded_by_36223
+    type: excluded_by
+    code: "36223"
+    primaries: ["37215", "37216"]
+    reason: The carotid stent already covers catheterizing and filming that carotid.
+    source: {curated: "MedNav demo: carotid stent covers its carotid study", status: reviewed}
+  - id: excluded_by_36224
+    type: excluded_by
+    code: "36224"
+    primaries: ["37215", "37216"]
+    reason: The carotid stent already covers catheterizing and filming that carotid.
+    source: {curated: "MedNav demo: carotid stent covers its carotid study", status: reviewed}

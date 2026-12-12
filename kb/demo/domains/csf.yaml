@@ -1,0 +1,172 @@
+version: 1
+domain:
+  id: csf
+  label: CSF shunts and neuroendoscopy
+  describe: >-
+    Endoscopic work inside the ventricles, third ventriculostomy, and putting in, fixing, taking out or
+    adjusting CSF shunts.
+
+concepts:
+  - id: neuroendoscopic_catheter_placement
+    label: Endoscope to place a ventricular catheter
+    describe: >-
+      A neuroendoscope used to guide a ventricular catheter into position during a shunt or drain operation.
+    families: [neuroendoscopic_catheter_placement]
+
+  - id: intracranial_neuroendoscopy
+    label: Ventricular endoscopy
+    describe: >-
+      Endoscopic surgery inside the ventricles: cutting adhesions, opening the septum or a cyst wall,
+      treating a colloid cyst, or removing a tumor. Not a third ventriculostomy, not endoscopic pituitary
+      surgery, and not an endoscope used only to guide a catheter in.
+    families: [intracranial_neuroendoscopy]
+
+  - id: third_ventriculostomy
+    label: Third ventriculostomy
+    describe: >-
+      Making an opening in the floor of the third ventricle so CSF can bypass a blockage, most often
+      endoscopically (ETV).
+    families: [third_ventriculostomy]
+
+  - id: torkildsen_ventriculocisternostomy
+    label: Torkildsen shunt
+    describe: A tube run from a lateral ventricle to the cisterna magna (Torkildsen operation).
+    families: [torkildsen_ventriculocisternostomy]
+
+  - id: csf_shunt_creation
+    label: New CSF shunt
+    describe: >-
+      A new shunt that drains a lateral ventricle, or fluid over the brain, to the abdomen, chest, heart
+      or jugular vein (for example a VP shunt). Not a lumbar shunt and not work on a shunt already in place.
+    families: [csf_shunt_creation]
+
+  - id: csf_shunt_revision
+    label: Shunt revision, replacement or removal
+    describe: >-
+      Work on a shunt already in place: replacing or flushing the upper catheter, changing the valve or
+      the lower catheter, or taking the whole system out, with or without a new one. If both the upper
+      catheter and the valve or lower catheter were redone, record two procedures.
+    families: [csf_shunt_revision]
+
+  - id: csf_shunt_reprogramming
+    label: Shunt valve adjustment
+    describe: Changing the pressure setting of a programmable shunt valve.
+    families: [csf_shunt_reprogramming]
+
+facets:
+  endoscopic_procedure:
+    type: enum
+    values: [adhesions_septum_cyst_fenestration, colloid_cyst, tumor_excision]
+    absent: unknown
+    question: What was done through the endoscope, opening adhesions, the septum or a cyst, a colloid cyst, or tumor removal?
+    cues:
+      adhesions_septum_cyst_fenestration: [adhesion, septum pellucidum, septostomy, fenestrat, arachnoid cyst, intraventricular cyst]
+      colloid_cyst: [colloid]
+      tumor_excision: [tumor, tumour, mass, neoplasm, biopsy]
+
+  etv_endoscopic:
+    type: bool
+    absent: unknown
+    question: Was the third ventriculostomy done endoscopically or with stereotactic guidance?
+    statements:
+      "yes": "The third ventriculostomy was done endoscopically or stereotactically."
+      "no": "The third ventriculostomy was done open."
+    cues:
+      "true": [endoscop, stereotac]
+      "false": [open, craniotomy, lamina terminalis]
+
+  shunt_proximal:
+    type: enum
+    values: [ventricular, subarachnoid_subdural]
+    absent: unknown
+    question: Where does the shunt drain from, a ventricle or the space over the brain (subdural or subarachnoid)?
+    statements:
+      ventricular: "The shunt drains a ventricle."
+      subarachnoid_subdural: "The shunt drains the space over the brain."
+    cues:
+      ventricular: [ventric, VP shunt, VA shunt]
+      subarachnoid_subdural: [subdural, subarachnoid, hygroma, cyst]
+
+  shunt_terminus:
+    type: enum
+    values: [atrial_jugular, peritoneal_pleural_other]
+    absent: unknown
+    question: Where does the shunt empty, the heart or jugular vein, or the abdomen, chest or somewhere else?
+    statements:
+      atrial_jugular: "The shunt empties into the heart or jugular vein."
+      peritoneal_pleural_other: "The shunt empties into the abdomen, chest or another site."
+    cues:
+      atrial_jugular: [atri, jugular, auricular, VA shunt]
+      peritoneal_pleural_other: [periton, pleura, abdomen, VP shunt, gallbladder]
+
+  shunt_component:
+    type: enum
+    values: [ventricular_catheter, subarachnoid_subdural_catheter, valve_or_distal_catheter, complete_system_removed, complete_system_replaced]
+    absent: unknown
+    question: Which part of the shunt was worked on?
+    instruction: >-
+      ventricular_catheter or subarachnoid_subdural_catheter for the upper catheter;
+      valve_or_distal_catheter for the valve or the lower (abdominal, heart or chest) tubing;
+      complete_system_removed when everything came out and nothing new went in;
+      complete_system_replaced when everything, valve included, came out and a new shunt went in.
+      If the valve stayed, it is not the whole system: pick the single part this procedure covers.
+    cues:
+      ventricular_catheter: [ventricular catheter, proximal catheter, proximal]
+      subarachnoid_subdural_catheter: [subdural catheter, subarachnoid catheter]
+      valve_or_distal_catheter: [valve, distal catheter, peritoneal catheter, distal]
+      complete_system_removed: [entire shunt, complete shunt, whole shunt, externaliz, removed the shunt]
+      complete_system_replaced: [entire shunt, complete shunt, whole shunt, new shunt]
+
+families:
+  neuroendoscopic_catheter_placement:
+    concept: neuroendoscopic_catheter_placement
+    label: Endoscopic catheter placement (add-on)
+    members:
+      "62160": {}
+  intracranial_neuroendoscopy:
+    concept: intracranial_neuroendoscopy
+    label: Ventricular endoscopy
+    members:
+      "62161": {endoscopic_procedure: adhesions_septum_cyst_fenestration}
+      "62162": {endoscopic_procedure: colloid_cyst}
+      "62164": {endoscopic_procedure: tumor_excision}
+  third_ventriculostomy:
+    concept: third_ventriculostomy
+    label: Third ventriculostomy
+    members:
+      "62200": {etv_endoscopic: false}
+      "62201": {etv_endoscopic: true}
+  torkildsen_ventriculocisternostomy:
+    concept: torkildsen_ventriculocisternostomy
+    label: Torkildsen shunt
+    members:
+      "62180": {}
+  csf_shunt_creation:
+    concept: csf_shunt_creation
+    label: New CSF shunt
+    members:
+      "62190": {shunt_proximal: subarachnoid_subdural, shunt_terminus: atrial_jugular}
+      "62192": {shunt_proximal: subarachnoid_subdural, shunt_terminus: peritoneal_pleural_other}
+      "62220": {shunt_proximal: ventricular, shunt_terminus: atrial_jugular}
+      "62223": {shunt_proximal: ventricular, shunt_terminus: peritoneal_pleural_other}
+  csf_shunt_revision:
+    concept: csf_shunt_revision
+    label: Shunt revision or removal
+    members:
+      "62194": {shunt_component: subarachnoid_subdural_catheter}
+      "62225": {shunt_component: ventricular_catheter}
+      "62230": {shunt_component: valve_or_distal_catheter}
+      "62256": {shunt_component: complete_system_removed}
+      "62258": {shunt_component: complete_system_replaced}
+  csf_shunt_reprogramming:
+    concept: csf_shunt_reprogramming
+    label: Valve adjustment
+    members:
+      "62252": {}
+
+rules:
+  - id: addon_62160
+    type: addon_of
+    code: "62160"
+    primaries: ["62220", "62223", "62225", "62230", "62258"]
+    source: {curated: "MedNav demo: the endoscope add-on goes with a shunt operation that places a ventricular catheter", status: reviewed}

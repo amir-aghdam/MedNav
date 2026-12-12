@@ -1,0 +1,210 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-4) calc(var(--space-5) + 3px);
+  background: var(--bg-1);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2);
+  cursor: pointer;
+  overflow: hidden;
+  animation: rise var(--dur-2) var(--ease) both;
+  transition:
+    border-color var(--dur-1) var(--ease),
+    background var(--dur-1) var(--ease),
+    box-shadow var(--dur-2) var(--ease);
+}
+
+/* The code's hue down the left edge: always present, brighter when linked. */
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--hue);
+  opacity: 0.75;
+  transition: opacity var(--dur-1) var(--ease);
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: color-mix(in srgb, var(--hue) 40%, var(--rule));
+  background: var(--bg-2);
+}
+
+.card:hover::before,
+.card.is-pinned::before {
+  opacity: 1;
+}
+
+.card.is-pinned {
+  border-color: color-mix(in srgb, var(--hue) 70%, var(--rule));
+  background: color-mix(in srgb, var(--hue) 6%, var(--bg-1));
+  box-shadow: 0 10px 32px -18px var(--hue);
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.card-code {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-22);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--hue);
+}
+
+.card-units {
+  font-size: var(--fs-14);
+  color: var(--muted);
+}
+
+.card-mod {
+  font-family: var(--font-code);
+  font-size: var(--fs-13);
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--bg-3);
+  border: 1px solid var(--rule-2);
+  color: var(--ink-2);
+  align-self: center;
+}
+
+.card-conf {
+  margin-left: auto;
+  align-self: center;
+}
+
+.card-desc {
+  font-size: var(--fs-16);
+  line-height: 1.4;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.card-why {
+  font-size: var(--fs-14);
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.card-quotes {
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: 0 0 0 var(--space-3);
+  border-left: 2px solid color-mix(in srgb, var(--hue) 45%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.card-quotes.is-rest {
+  margin-top: var(--space-2);
+}
+
+.card-quote {
+  font-size: var(--fs-14);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.card-quote-text {
+  font-style: italic;
+}
+
+.card-quote-tag {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0 6px;
+  font-size: var(--fs-12);
+  font-style: normal;
+  line-height: 1.5;
+  color: var(--warn);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  vertical-align: 1px;
+}
+
+.card-more .disclosure-head {
+  width: auto;
+  padding: 2px 0;
+  font-size: var(--fs-13);
+  font-weight: 500;
+  color: color-mix(in srgb, var(--hue) 70%, var(--ink-2));
+}
+
+.card-more .disclosure-head:hover {
+  color: var(--hue);
+}
+
+.card-more .disclosure-chevron {
+  color: inherit;
+}
+
+.card-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: var(--fs-12);
+  color: var(--muted);
+}
+
+.card-path span + span::before {
+  content: "\203A";
+  margin-right: 4px;
+  color: var(--muted-2);
+}
+
+.card-path-link {
+  margin-left: 6px;
+  color: var(--accent);
+  font-size: var(--fs-12);
+  font-weight: 500;
+}
+
+.card-path-link:hover { text-decoration: underline; }
+
+.card-rule-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: var(--fs-13);
+  color: var(--ink-2);
+}
+
+.card-rule {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.card-rule-tag {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.card-rule-tag.is-src {
+  background: var(--bg-2);
+  color: var(--muted);
+}

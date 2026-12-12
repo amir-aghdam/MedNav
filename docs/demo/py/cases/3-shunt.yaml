@@ -1,0 +1,31 @@
+title: Shunt revision
+note: |
+  SYNTHETIC NOTE FOR DEMONSTRATION. NOT A REAL PATIENT.
+
+  PROCEDURE: Revision of a right ventriculoperitoneal shunt.
+
+  INDICATION: 34-year-old with a programmable right frontal ventriculoperitoneal shunt, presenting with headaches and enlarged ventricles; a shunt tap showed poor proximal flow.
+
+  ANESTHESIA: General endotracheal anesthesia.
+
+  DESCRIPTION OF PROCEDURE: The previous frontal incision was reopened and the shunt was disconnected at the valve. There was no flow from the ventricular catheter, which was occluded with choroid plexus. Under endoscopic guidance, the old ventricular catheter was freed and removed, and a new ventricular catheter was placed in the right lateral ventricle, with brisk return of clear CSF.
+
+  The valve was sluggish on manometry and was replaced with a new programmable valve, connected to the existing distal catheter, which ran freely and was left in place.
+
+  Before closing, the new valve was programmed to a setting of 1.5. The wounds were closed in layers.
+
+  FINDINGS: Ventricular catheter blocked by choroid plexus; sluggish valve. Distal catheter patent.
+
+  PLAN: Shunt series and head CT tomorrow.
+actions:
+- {thought: "Start from the root of the guideline graph.", tool: "open_node", node: "root"}
+- {thought: "This is work on an existing CSF shunt.", tool: "open_node", node: "csf"}
+- {thought: "The upper catheter was replaced.", tool: "start_procedure", concept: "csf_shunt_revision", status: "performed", quote: "the old ventricular catheter was freed and removed, and a new ventricular catheter was placed in the right lateral ventricle"}
+- {thought: "", tool: "submit_fact", pid: "p1", facet: "shunt_component", value: "ventricular_catheter", quote: "a new ventricular catheter was placed in the right lateral ventricle"}
+- {thought: "Opening the incision and testing flow are part of the revision.", tool: "link", pid: "p1", quote: "The previous frontal incision was reopened and the shunt was disconnected at the valve."}
+- {thought: "The blocked catheter is the reason for the revision.", tool: "link", pid: "p1", quote: "There was no flow from the ventricular catheter, which was occluded with choroid plexus."}
+- {thought: "The valve was replaced too, which is a second part of the shunt.", tool: "start_procedure", concept: "csf_shunt_revision", status: "performed", quote: "The valve was sluggish on manometry and was replaced with a new programmable valve"}
+- {thought: "", tool: "submit_fact", pid: "p2", facet: "shunt_component", value: "valve_or_distal_catheter", quote: "was replaced with a new programmable valve"}
+- {thought: "An endoscope guided the new ventricular catheter.", tool: "start_procedure", concept: "neuroendoscopic_catheter_placement", status: "performed", quote: "Under endoscopic guidance, the old ventricular catheter was freed and removed"}
+- {thought: "The new valve was set before closing.", tool: "start_procedure", concept: "csf_shunt_reprogramming", status: "performed", quote: "the new valve was programmed to a setting of 1.5"}
+- {thought: "Anesthesia and closure are outside this guideline graph.", tool: "finish", outside_guideline: ["General endotracheal anesthesia.", "The wounds were closed in layers."]}

@@ -1,0 +1,192 @@
+.whatif {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.whatif-intro {
+  color: var(--muted);
+  font-size: var(--fs-14);
+}
+
+.whatif-diff {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-2));
+  z-index: 2;
+  padding: var(--space-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-2);
+  background: var(--bg-1);
+  box-shadow: var(--shadow-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: fade-in var(--dur-2) var(--ease) both;
+}
+
+.whatif-diff-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.whatif-time {
+  font-size: var(--fs-12);
+  color: var(--ok);
+}
+
+.whatif-error {
+  color: var(--danger);
+  font-size: var(--fs-14);
+}
+
+.whatif-changes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--fs-14);
+}
+
+.whatif-changes li {
+  padding: 6px 10px;
+  border-radius: var(--radius-1);
+}
+
+.whatif-changes .is-added { background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.whatif-changes .is-added .mono { color: var(--ok); font-weight: 600; }
+.whatif-changes .is-removed { background: color-mix(in srgb, var(--danger) 10%, transparent); }
+.whatif-changes .is-removed .mono { color: var(--danger); font-weight: 600; }
+.whatif-changes .is-open { color: var(--warn); }
+.whatif-why { color: var(--muted); }
+
+.whatif-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.whatif-procs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.wi-proc {
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2);
+  background: var(--bg-1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.wi-proc.is-denied { opacity: 0.6; }
+
+.wi-proc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.wi-proc-head h3 {
+  font-size: var(--fs-15);
+  font-weight: 600;
+}
+
+.wi-quote {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--fs-13);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.wi-deny {
+  flex: none;
+  font-size: var(--fs-12);
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule-2);
+}
+
+.wi-deny.is-on { color: var(--danger); border-color: var(--danger); }
+
+.wi-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wi-fact-head {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  font-size: var(--fs-13);
+}
+
+.wi-fact-label { color: var(--ink-2); font-weight: 500; }
+
+.wi-origin {
+  font-size: var(--fs-12);
+  color: var(--muted-2);
+}
+
+.wi-origin.is-quote { color: var(--accent); }
+.wi-origin.is-answer { color: var(--ok); }
+.wi-origin.is-open { color: var(--warn); }
+
+.wi-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wi-options button {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule-2);
+  font-size: var(--fs-13);
+  color: var(--ink-2);
+  background: var(--bg-1);
+  transition: background var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+
+.wi-options button:hover { border-color: var(--accent); }
+
+.wi-options button[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.wi-fact.is-open .wi-options button[aria-checked="false"] { border-style: dashed; }
+
+.wi-number {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-13);
+}
+
+.wi-number input {
+  width: 90px;
+  padding: 5px 8px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-1);
+  background: var(--bg-1);
+  color: var(--ink);
+}
+
+.wi-none {
+  color: var(--muted);
+  font-size: var(--fs-13);
+}
